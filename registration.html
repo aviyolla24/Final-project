@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Registration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body class="bg-orange-900 min-h-screen text-orange-100">
+
+  <header class="bg-orange-950 text-orange-200 py-4 shadow-sm sticky top-0 z-20">
+    <nav class="max-w-4xl mx-auto flex items-center justify-center gap-8 text-lg font-semibold">
+      <a href="index.html" class="hover:text-orange-400">Home</a>
+      <a href="about.html" class="hover:text-orange-400">About</a>
+      <a href="gallery.html" class="hover:text-orange-400">Gallery</a>
+      <a href="calculator.html" class="hover:text-orange-400">Calculator</a>
+      <a href="registration.html" class="underline text-orange-400">Registration</a>
+    </nav>
+  </header>
+
+  <main class="max-w-2xl mx-auto p-6">
+
+    <h1 class="text-2xl font-bold mb-4 text-orange-300">Registration</h1>
+
+    <form id="regForm" class="bg-orange-100 rounded-xl shadow-md p-6 space-y-4 border border-orange-400 text-orange-900">
+
+      <div>
+        <label class="block text-sm font-medium text-orange-800">First Name</label>
+        <input id="firstName" maxlength="40" class="input-field border-orange-400" placeholder="First name">
+        <p id="fnErr" class="error-msg hidden text-red-600"></p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-orange-800">Last Name</label>
+        <input id="lastName" maxlength="40" class="input-field border-orange-400" placeholder="Last name">
+        <p id="lnErr" class="error-msg hidden text-red-600"></p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-orange-800">NIM</label>
+        <input id="nim" inputmode="numeric" class="input-field border-orange-400" placeholder="max 7 digits">
+        <p id="nimErr" class="error-msg hidden text-red-600"></p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-orange-800">Phone Number</label>
+        <input id="phone" inputmode="numeric" class="input-field border-orange-400" placeholder="max 15 digits">
+        <p id="phoneErr" class="error-msg hidden text-red-600"></p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-orange-800">Email (@unai.edu)</label>
+        <input id="email" type="email" class="input-field border-orange-400" placeholder="example@unai.edu">
+        <p id="emailErr" class="error-msg hidden text-red-600"></p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-orange-800">Password</label>
+        <input id="password" type="password" class="input-field border-orange-400"
+               placeholder="8–16 chars, upper/lowercase, numbers, no symbols">
+        <p id="pwErr" class="error-msg hidden text-red-600"></p>
+      </div>
+
+      <div class="flex gap-4">
+        <button id="submitBtn"
+                class="px-4 py-2 rounded bg-orange-600 text-white hover:bg-orange-700">
+          Submit
+        </button>
+
+        <button type="reset"
+                class="px-4 py-2 rounded bg-gray-200 hover:bg-gray-300">
+          Reset
+        </button>
+      </div>
+
+    </form>
+
+  </main>
+
+  <footer class="mt-12 pb-8 text-center text-sm text-orange-200">
+    © Aviyolla Bria.
+  </footer>
+
+  <script>
+    document.getElementById("regForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let valid = true;
+
+      const firstName = document.getElementById("firstName").value.trim();
+      const lastName = document.getElementById("lastName").value.trim();
+      const nim = document.getElementById("nim").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      const showError = (id, msg) => {
+        const el = document.getElementById(id);
+        el.textContent = msg;
+        el.classList.remove("hidden");
+      };
+
+      const hideError = (id) => {
+        document.getElementById(id).classList.add("hidden");
+      };
+
+      if (firstName === "") { valid = false; showError("fnErr", "First name is required!"); }
+      else hideError("fnErr");
+
+      if (lastName === "") { valid = false; showError("lnErr", "Last name is required!"); }
+      else hideError("lnErr");
+
+      if (!/^\d{1,7}$/.test(nim)) {
+        valid = false;
+        showError("nimErr", "Student ID must be numeric with max 7 digits!");
+      } else hideError("nimErr");
+
+      if (!/^\d{1,15}$/.test(phone)) {
+        valid = false;
+        showError("phoneErr", "Phone number must be numeric with max 15 digits!");
+      } else hideError("phoneErr");
+
+      if (!/^[A-Za-z0-9._%+-]+@unai\.edu$/.test(email)) {
+        valid = false;
+        showError("emailErr", "Email must use @unai.edu domain!");
+      } else hideError("emailErr");
+
+      if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{8,16}$/.test(password)) {
+        valid = false;
+        showError("pwErr", "Password must be 8–16 chars, contain upper/lowercase letters and numbers, no symbols.");
+      } else hideError("pwErr");
+
+      if (valid) {
+        alert("Registration Successful");
+        document.getElementById("regForm").reset();
+      }
+    });
+  </script>
+
+</body>
+</html>
